@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Верификация для Google -->
+  <meta name="google-site-verification" content="0qSr-HkFHbqv4wbej3JUWFIUYbJNpSe0to_d8zpxlTI" />
+  
+  <!-- SEO -->
+  <title>Куриный Домик — Чикен Табака, крылышки, котлеты, рыба</title>
+  <meta name="description" content="Куриный Домик — вкусные блюда: чикен табака, крылышки, котлеты, жареная рыба. Только свежие продукты! Закажите по телефону +998 91 450 5858.">
+  <meta name="keywords" content="Чикен Табака, курица, крылышки, котлеты, рыба, еда, доставка, Самарканд">
+  
+  <!-- Open Graph для соцсетей -->
+  <meta property="og:title" content="Куриный Домик — Чикен Табака, крылышки, котлеты, рыба">
+  <meta property="og:description" content="Только свежие и вкусные блюда! Звони +998 91 450 5858">
+  <meta property="og:image" content="https://www.lg.com/ru/images/CA/features/M02_Tasty-grilling_NeoChef_D_02_2.0._V3.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chickentabaka.netlify.app/">
+  <style>
+    :root {
+      --brand: #e67e22;
+      --text: #222;
+      --muted: #666;
+      --bg: #fafafa;
+      --card: #fff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; color: var(--text); background: var(--bg); }
+
+    /* Шапка/герой */
+    .hero {
+      position: relative;
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      color: #fff;
+      background: url("https://www.lg.com/ru/images/CA/features/M02_Tasty-grilling_NeoChef_D_02_2.0._V3.jpg") center/cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.45));
+    }
+    .hero > div { position: relative; z-index: 1; }
+    .hero h1 { margin: 0 0 8px; font-size: 40px; }
+    .hero p { margin: 0; font-size: 18px; opacity: .95; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+    /* О нас */
+    .about {
+      display: grid; gap: 24px; align-items: center;
+      grid-template-columns: 1.1fr .9fr;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,.06);
+      overflow: hidden;
+    }
+    .about img { width: 100%; height: 100%; object-fit: cover; min-height: 260px; }
+    .about .text { padding: 28px; }
+    .about h2 { margin: 0 0 10px; color: var(--brand); }
+    .about p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    /* Меню */
+    .menu { margin-top: 40px; }
+    .menu h2 { text-align: center; color: var(--brand); margin: 0 0 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+      transition: transform .18s ease, box-shadow .18s ease;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.12); }
+    .card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .card .info { padding: 12px 14px 16px; text-align: center; }
+    .card h3 { margin: 6px 0 6px; font-size: 18px; }
+    .price { color: var(--brand); font-weight: 700; }
+
+    /* Модалка */
+    .modal {
+      position: fixed; inset: 0; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(0,0,0,.55);
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 360px; background: #fff; border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25); overflow: hidden;
+      animation: pop .14s ease;
+    }
+    @keyframes pop { from { transform: scale(.96); opacity: .6; } to { transform: scale(1); opacity: 1; } }
+    .modal-header {
+      background: var(--brand); color: #fff; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-title { margin: 0; font-size: 18px; }
+    .modal-close {
+      border: 0; background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+    }
+    .modal-body { padding: 18px; text-align: center; }
+    .modal-body .m-price { margin: 6px 0 14px; color: var(--brand); font-weight: 700; }
+    .btn {
+      display: inline-block; width: 100%;
+      padding: 12px 16px; border: 0; border-radius: 10px;
+      background: var(--brand); color: #fff; font-weight: 700; font-size: 16px;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { filter: brightness(.95); }
+    .phone { margin: 10px 0 16px; font-size: 16px; }
+
+    /* Футер */
+    footer {
+      margin-top: 40px; background: #111; color: #eee; padding: 22px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto; display: grid; gap: 12px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-inner a { color: #fff; text-decoration: none; font-weight: 700; }
+    .footer-inner a:hover { text-decoration: underline; }
+    .addr small { color: #bbb; display: block; margin-top: 4px; }
+
+    /* Адаптив */
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .about { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .hero h1 { font-size: 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <section class="hero">
+    <div>
+      <h1>Куриный Домик</h1>
+      <p>Вкусно • Чистый продукт • 3 года с вами</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- О НАС -->
+    <section class="about" id="about">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Цыпленок_табака.jpg/960px-Цыпленок_табака.jpg" alt="Наша кухня">
+      <div class="text">
+        <h2>О нас</h2>
+        <p>Готовим по-домашнему: чикен, табака, котлеты, крылышки, рыба — только свежие и чистые продукты. Работаем уже 3 года. Две точки: возле 65-й школы (Mig Lavash) и ещё одна рядом в этом же районе. Заказывайте по телефону — приготовим быстро и вкусно!</p>
+      </div>
+    </section>
+
+    <!-- МЕНЮ -->
+    <section class="menu" id="menu">
+      <h2>Меню</h2>
+      <div class="grid">
+        <!-- 1 -->
+        <article class="card" data-name="Чикен" data-price="65 000 сум">
+          <img src="https://ilfattoalimentare.it/wp-content/uploads/2019/01/pollo-fritto-nuggets-ketchup-AdobeStock_160888519.jpeg" alt="Чикен">
+          <div class="info">
+            <h3>Чикен</h3>
+            <div class="price">65 000 сум</div>
+          </div>
+        </article>
+        <!-- 2 -->
+        <article class="card" data-name="Табака" data-price="70 000 сум">
+          <img src="https://avatars.mds.yandex.net/i?id=7d17223b2c62a2ce67cd04e1d4f118b8_l-9150989-images-thumbs&n=13" alt="Табака">
+          <div class="info">
+            <h3>Табака</h3>
+            <div class="price">70 000 сум</div>
+          </div>
+        </article>
+        <!-- 3 -->
+        <article class="card" data-name="Котлеты жареные" data-price="60 000 сум">
+          <img src="https://pic.rutubelist.ru/video/2024-10-29/0f/6d/0f6ddcf7fadb434e59da8e9d87d5e439.jpg" alt="Котлеты жареные">
+          <div class="info">
+            <h3>Котлеты жареные</h3>
+            <div class="price">60 000 сум</div>
+          </div>
+        </article>
+        <!-- 4 -->
+        <article class="card" data-name="Крылышки жареные" data-price="65 000 сум">
+          <img src="https://i.pinimg.com/originals/3a/2e/33/3a2e33aaf55ea6d25d521b8a37f4340f.jpg" alt="Крылышки жареные">
+          <div class="info">
+            <h3>Крылышки жареные</h3>
+            <div class="price">65 000 сум</div>
+          </div>
+        </article>
+        <!-- 5 -->
+        <article class="card" data-name="Котлеты обычные" data-price="50 000 сум">
+          <img src="https://avatars.mds.yandex.net/i?id=d5356c1574b37db9508cc8df4bd190b6_l-9181203-images-thumbs&n=13" alt="Котлеты обычные">
+          <div class="info">
+            <h3>Котлеты обычные</h3>
+            <div class="price">50 000 сум</div>
+          </div>
+        </article>
+        <!-- 6 -->
+        <article class="card" data-name="Жареная рыба" data-price="150 000 сум">
+          <img src="https://avatars.mds.yandex.net/get-altay/15074774/2a00000194bfc8af5a2185ba6260651782c6/XXL_height" alt="Жареная рыба">
+          <div class="info">
+            <h3>Жареная рыба</h3>
+            <div class="price">150 000 сум</div>
+          </div>
+        </article>
+        <!-- 7 -->
+        <article class="card" data-name="Котлеты говяжьи" data-price="75 000 сум">
+          <img src="https://i.pinimg.com/originals/5b/e5/56/5be556f0ebe2bed3215d76ea04da08e4.jpg" alt="Котлеты говяжьи">
+          <div class="info">
+            <h3>Котлеты говяжьи</h3>
+            <div class="price">75 000 сум</div>
+          </div>
+        </article>
+        <!-- 8 -->
+        <article class="card" data-name="Крылышки в кляре" data-price="70 000 сум">
+          <img src="https://i.ytimg.com/vi/VSHb8goYA1w/maxresdefault.jpg" alt="Крылышки в кляре">
+          <div class="info">
+            <h3>Крылышки в кляре</h3>
+            <div class="price">70 000 сум</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО -->
+  <div class="modal" id="orderModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Заказ</h3>
+        <button class="modal-close" aria-label="Закрыть" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalDish" style="font-weight:700;"></div>
+        <div class="m-price" id="modalPrice"></div>
+        <div class="phone">Телефон: <strong>+998 91 450 5858</strong></div>
+        <a id="callBtn" class="btn" href="tel:+998914505858">📞 Заказать</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ФУТЕР -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        📞 Заказ по телефону: <a href="tel:+998914505858">+998 91 450 5858</a>
+      </div>
+      <div class="addr">
+        📍 Наши точки:
+        <small>1) Возле 65-й школы — Mig Lavash</small>
+        <small>2) Ещё одна точка рядом в этом же районе</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Открытие модалки по клику на карточку
+    const modal = document.getElementById('orderModal');
+    const modalDish = document.getElementById('modalDish');
+    const modalPrice = document.getElementById('modalPrice');
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const name = card.dataset.name || 'Блюдо';
+        const price = card.dataset.price || '';
+        modalDish.textContent = name;
+        modalPrice.textContent = price;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    // Закрытие по клику на фон
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Закрытие по ESC
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
